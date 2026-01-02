@@ -1,0 +1,23 @@
+{
+  "name": "ruuvi-gateway-parser",
+  "version": "1.0.0",
+  "description": "Ruuvi gateway parser",
+  "main": "ruuviGatewayParser.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuosman/ruuvi-gateway-parser.git"
+  },
+  "keywords": [
+    "ruuvi",
+    "parser"
+  ],
+  "author": "Marko Kuosmanen",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kuosman/ruuvi-gateway-parser/issues"
+  },
+  "homepage": "https://github.com/kuosman/ruuvi-gateway-parser#readme"
+}

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Kortti-esimerkki (harmaasävy)</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                /* Harmaasävyinen teema */
+                --page-bg: #000;
+                --card-bg: #3b3b3b;
+                --card-bg-2: #2f2f2f;
+                --text: #ffffff;
+                --muted: rgba(255, 255, 255, 0.78);
+                --card-width: 360px;
+                --gap: 16px;
+            }
+
+            html,
+            body {
+                height: 100%;
+                margin: 0;
+                background: var(--page-bg);
+                font-family: 'Open Sans', Arial, sans-serif;
+            }
+
+            .wrapper {
+                width: 100%;
+                max-width: 1200px;
+                box-sizing: border-box;
+            }
+
+            /* GRID: automaattinen rivitys vasemmalta->oikealle, wrap seuraavalle riville */
+            .stage {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fill,
+                    minmax(var(--card-width), 1fr)
+                );
+                gap: var(--gap);
+                align-content: start;
+                justify-content: start;
+                padding: 16px;
+                box-sizing: border-box;
+            }
+
+            /* Kortit */
+            .card {
+                width: 100%;
+                box-sizing: border-box;
+                background: linear-gradient(
+                    180deg,
+                    var(--card-bg) 0%,
+                    var(--card-bg-2) 100%
+                );
+                color: var(--text);
+                border-radius: 10px;
+                padding: 16px;
+                box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+                min-height: 160px;
+            }
+
+            .card .title {
+                font-weight: 700;
+                font-size: 18px;
+                margin-bottom: 8px;
+                color: var(--text);
+            }
+
+            .big {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .big .value {
+                font-family: 'Montserrat', 'Open Sans', sans-serif;
+                font-weight: 800;
+                font-size: 48px;
+                line-height: 1;
+                color: var(--text);
+            }
+            .big .unit {
+                font-size: 14px;
+                color: var(--muted);
+            }
+            .label-small {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 6px;
+            }
+
+            .aq-wrapper {
+                margin-top: 12px;
+                margin-bottom: 8px;
+            }
+            .aq-score {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .aq-score .score {
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 800;
+                font-size: 48px;
+                color: var(--text);
+            }
+            .aq-score .max {
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            .progress-track {
+                margin-top: 8px;
+                height: 10px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 6px;
+                position: relative;
+                overflow: visible;
+            }
+            .progress-fill {
+                height: 100%;
+                width: 0%;
+                border-radius: 6px;
+                transition:
+                    width 700ms ease,
+                    background 300ms ease;
+                position: relative;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            }
+            .progress-dot {
+                position: absolute;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 12px;
+                height: 12px;
+                background: #fff;
+                border-radius: 50%;
+                box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+                transition:
+                    left 700ms ease,
+                    box-shadow 300ms ease,
+                    background 300ms ease;
+                left: 0%;
+            }
+
+            .rows {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 30px;
+                margin-top: 12px;
+            }
+            .row {
+                width: 45%;
+                min-width: 120px;
+                font-size: 13px;
+            }
+            .row .val {
+                font-weight: 700;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 16px;
+                color: var(--text);
+            }
+            .row .name {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+
+            .timestamp {
+                margin-top: 14px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            /* pieni responsiivisuus (tarvittaessa) */
+            @media (max-width: 700px) {
+                .stage {
+                    grid-template-columns: 1fr;
+                    padding: 12px;
+                    gap: 12px;
+                }
+                .card {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="wrapper" class="wrapper">
+            <div class="stage">
+                <!-- Esimerkkikortit (huom. useat sauna-kortit käyttävät samoja id:itä — katso huomautus alla) -->
+                <div class="card" id="saunaCard-1">
+                    <div class="title">Sauna</div>
+                    <div class="big">
+                        <div class="value" id="saunaTemp-1">17.35</div>
+                        <div class="unit">
+                            °C<br /><span class="label-small">Lämpötila</span>
+                        </div>
+                    </div>
+                    <div class="rows">
+                        <div class="row">
+                            <div class="val" id="saunaHum-1">28.93 %</div>
+                            <div class="name">Suht. ilmankosteus</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="saunaPressure-1">
+                                1,022.66 hPa
+                            </div>
+                            <div class="name">Ilmanpaine</div>
+                        </div>
+                    </div>
+                    <div class="timestamp" id="saunaTime-1">
+                        20.1.2026 13:04
+                    </div>
+                </div>
+
+                <div class="card" id="saunaCard-2">
+                    <div class="title">Sauna</div>
+                    <div class="big">
+                        <div class="value" id="saunaTemp-2">17.35</div>
+                        <div class="unit">
+                            °C<br /><span class="label-small">Lämpötila</span>
+                        </div>
+                    </div>
+                    <div class="rows">
+                        <div class="row">
+                            <div class="val" id="saunaHum-2">28.93 %</div>
+                            <div class="name">Suht. ilmankosteus</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="saunaPressure-2">
+                                1,022.66 hPa
+                            </div>
+                            <div class="name">Ilmanpaine</div>
+                        </div>
+                    </div>
+                    <div class="timestamp" id="saunaTime-2">
+                        20.1.2026 13:04
+                    </div>
+                </div>
+
+                <div class="card" id="aqCard">
+                    <div class="title">Ilmanlaatu</div>
+
+                    <div class="aq-score">
+                        <div class="score" id="aqValue">88</div>
+                        <div class="max">
+                            /100<br /><span class="label-small"
+                                >Ilmanlaatu</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="aq-wrapper">
+                        <div class="progress-track" aria-hidden="true">
+                            <div class="progress-fill" id="progressFill"></div>
+                            <div class="progress-dot" id="progressDot"></div>
+                        </div>
+                    </div>
+
+                    <div class="rows">
+                        <div class="row">
+                            <div class="val" id="co2Val">636 ppm</div>
+                            <div class="name">CO2</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="pmVal">0.4 µg/m³</div>
+                            <div class="name">PM2.5</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="vocVal">100</div>
+                            <div class="name">VOC-indeksi</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="noxVal">1</div>
+                            <div class="name">NOx-indeksi</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="val" id="aqTemp">21.52 °C</div>
+                            <div class="name">Lämpötila</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="aqHum">26.10 %</div>
+                            <div class="name">Suht. ilmankosteus</div>
+                        </div>
+
+                        <div class="row" style="width: 100%">
+                            <div class="val" id="aqPressure">1,022.61 hPa</div>
+                            <div class="name">Ilmanpaine</div>
+                        </div>
+                    </div>
+
+                    <div class="timestamp" id="aqTime">20.1.2026 13:04</div>
+                </div>
+
+                <div class="card" id="saunaCard-3">
+                    <div class="title">Sauna</div>
+                    <div class="big">
+                        <div class="value" id="saunaTemp-3">17.35</div>
+                        <div class="unit">
+                            °C<br /><span class="label-small">Lämpötila</span>
+                        </div>
+                    </div>
+                    <div class="rows">
+                        <div class="row">
+                            <div class="val" id="saunaHum-3">28.93 %</div>
+                            <div class="name">Suht. ilmankosteus</div>
+                        </div>
+                        <div class="row">
+                            <div class="val" id="saunaPressure-3">
+                                1,022.66 hPa
+                            </div>
+                            <div class="name">Ilmanpaine</div>
+                        </div>
+                    </div>
+                    <div class="timestamp" id="saunaTime-3">
+                        20.1.2026 13:04
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // rajoita 0–100
+            function clamp0to100(v) {
+                return Math.max(0, Math.min(100, Number(v) || 0));
+            }
+
+            // Muuntaa laatuprosentin harmaasävyiksi:
+            function qualityToGray(quality) {
+                const q = clamp0to100(quality);
+                const lightL = Math.round(88 - (100 - q) * 0.7);
+                const darkL = Math.round(40 - (100 - q) * 0.22);
+                const light = Math.max(8, Math.min(95, lightL));
+                const dark = Math.max(8, Math.min(95, darkL));
+                return {
+                    light: `hsl(0 0% ${light}%)`,
+                    dark: `hsl(0 0% ${dark}%)`,
+                };
+            }
+
+            // Päivitä ilmanlaatu-kortti datasta
+            function updateAirQuality(data) {
+                const q = clamp0to100(data.quality);
+                const fill = document.getElementById('progressFill');
+                const dot = document.getElementById('progressDot');
+
+                document.getElementById('aqValue').textContent = Math.round(q);
+                fill.style.width = q + '%';
+                const g = qualityToGray(q);
+                fill.style.background = `linear-gradient(90deg, ${g.light}, ${g.dark})`;
+                dot.style.left = q + '%';
+
+                document.getElementById('co2Val').textContent =
+                    (data.co2 ?? 636) + ' ppm';
+                document.getElementById('pmVal').textContent =
+                    (data.pm25 ?? 0.4) + ' µg/m³';
+                document.getElementById('vocVal').textContent = data.voc ?? 100;
+                document.getElementById('noxVal').textContent = data.nox ?? 1;
+                document.getElementById('aqTemp').textContent =
+                    (data.temp ?? 21.52) + ' °C';
+                document.getElementById('aqHum').textContent =
+                    (data.hum ?? 26.1) + ' %';
+                document.getElementById('aqPressure').textContent =
+                    (data.pressure ?? '1,022.61') + ' hPa';
+                document.getElementById('aqTime').textContent = data.time ?? '';
+            }
+
+            // Esimerkkidata ja alustuspainallus
+            const exampleAQ = {
+                quality: 88,
+                co2: 636,
+                pm25: 0.4,
+                voc: 100,
+                nox: 1,
+                temp: 21.52,
+                hum: 26.1,
+                pressure: '1,022.61',
+                time: '20.1.2026 13:04',
+            };
+            updateAirQuality(exampleAQ);
+        </script>
+    </body>
+</html>
